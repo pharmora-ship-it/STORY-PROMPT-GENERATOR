@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legendary Story Generator</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background: #10121b;
+  color: #f3f0e8;
+  font-family: Georgia, serif;
+}
+
+.container {
+  max-width: 720px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  color: #e8c77b;
+  font-size: 32px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.panel {
+  background: #1c2030;
+  border: 1px solid #34384a;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 20px 0;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  color: #e8c77b;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  background: #111522;
+  color: white;
+  border: 1px solid #454b60;
+  border-radius: 8px;
+  font: 15px Arial;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+button {
+  border: 0;
+  padding: 14px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.generate {
+  width: 100%;
+  margin-top: 22px;
+  background: #e8c77b;
+  color: #171717;
+}
+
+.secondary {
+  background: #34394b;
+  color: white;
+  margin: 5px 3px 5px 0;
+}
+
+#output {
+  min-height: 260px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: #aaa;
+  font: 13px Arial;
+  line-height: 1.5;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✦ LEGENDARY ✦<br>STORY GENERATOR</h1>
+
+<p class="subtitle">
+Create unforgettable stories, emotional masterpieces,
+and legendary fictional moments.
+</p>
+
+<div class="panel">
+
+<h2>01 — Your Story</h2>
+
+<label>Story Topic / Chapter Premise</label>
+<textarea id="topic"
+placeholder="Example: She swore to hate him forever, then got assigned as his desk partner..."></textarea>
+
+<label>Characters (Optional)</label>
+<textarea id="characters"
+placeholder="Names, personalities, relationships, backgrounds..."></textarea>
+
+<label>Setting / World (Optional)</label>
+<textarea id="setting"
+placeholder="School, fantasy kingdom, modern world, dystopia..."></textarea>
+
+<label>Desired Word Count</label>
+<select id="words">
+<option>1,000 words</option>
+<option>2,000 words</option>
+<option selected>3,000 words</option>
+<option>5,000 words</option>
+<option>8,000 words</option>
+<option>10,000 words</option>
+<option>15,000 words</option>
+<option>20,000 words</option>
+</select>
+
+<label>Genre</label>
+<select id="genre">
+<option>Creative freedom — choose the best genre</option>
+<option>Romance</option>
+<option>Fantasy</option>
+<option>Dark Fantasy</option>
+<option>Psychological Thriller</option>
+<option>Mystery</option>
+<option>Science Fiction</option>
+<option>Action and Adventure</option>
+<option>Drama</option>
+<option>Horror</option>
+<option>Romance and Drama</option>
+<option>Multiple genres</option>
+</select>
+
+<label>Creative Direction</label>
+<select id="freedom">
+<option>Maximum creative freedom</option>
+<option>Respect my original vision</option>
+<option>Unconventional and experimental storytelling</option>
+<option>Emotionally devastating storytelling</option>
+<option>Epic, legendary, and grand storytelling</option>
+</select>
+
+<label>Special Instructions (Optional)</label>
+<textarea id="extra"
+placeholder="Specific scenes, plot twists, dialogue, atmosphere, or anything else..."></textarea>
+
+<h2>02 — Story Evaluation</h2>
+
+<label>Rating and Evaluation Style</label>
+<select id="rating">
+<option>Honest overall story rating (0–10)</option>
+<option>Professional literary evaluation (0–10)</option>
+<option>Detailed evaluation with strengths and weaknesses</option>
+<option>Individual chapter ratings (0–10)</option>
+<option>Complete evaluation with individual category scores</option>
+<option>No rating required</option>
+</select>
+
+<button class="generate" onclick="generate()">
+✦ GENERATE STORY PROMPT
+</button>
+
+</div>
+
+<div class="panel">
+
+<h2>03 — Your Generated Prompt</h2>
+
+<p class="note">
+Copy this prompt into ChatGPT to create your story.
+</p>
+
+<div id="output">Your generated prompt will appear here...</div>
+
+<button class="secondary" onclick="copyPrompt()">
+COPY PROMPT
+</button>
+
+<button class="secondary" onclick="downloadPrompt()">
+DOWNLOAD TXT
+</button>
+
+<button class="secondary" onclick="resetAll()">
+CLEAR ALL
+</button>
+
+</div>
+
+<p class="note" style="text-align:center">
+LEGENDARY STORY GENERATOR · Your personal creative studio
+</p>
+
+</div>
+
+<script>
+
+function generate() {
+
+  const topic = document.getElementById("topic").value.trim();
+
+  if (!topic) {
+    alert("Please enter a story topic first!");
+    return;
+  }
+
+  const characters = document.getElementById("characters").value.trim();
+  const setting = document.getElementById("setting").value.trim();
+  const words = document.getElementById("words").value;
+  const genre = document.getElementById("genre").value;
+  const freedom = document.getElementById("freedom").value;
+  const extra = document.getElementById("extra").value.trim();
+  const rating = document.getElementById("rating").value;
+
+  const evaluation = rating === "No rating required"
+    ? "Do not include a rating or evaluation."
+    : `
+STORY EVALUATION:
+${rating}
+
+After writing the complete story, provide an honest,
+objective and detailed evaluation.
+
+RATING REQUIREMENTS:
+
+1. OVERALL SCORE
+Give the story an overall rating from 0/10 to 10/10.
+
+2. CATEGORY SCORES
+Evaluate the following elements individually:
+
+- Plot and Story Structure
+- Character Development
+- Emotional Impact
+- Dialogue Quality
+- Originality and Creativity
+- Pacing and Progression
+- World-Building
+- Descriptive Writing and Prose
+- Consistency and Continuity
+- Ending and Overall Satisfaction
+
+Give each category a score from 0/10 to 10/10.
+
+3. STRENGTHS
+Explain the strongest elements of the story.
+
+4. WEAKNESSES
+Identify flaws, inconsistencies, weak scenes,
+underdeveloped characters and missed opportunities.
+
+5. IMPROVEMENT
+Provide specific suggestions that could make
+the story better.
+
+6. FINAL VERDICT
+Explain whether the story is average, good,
+excellent or genuinely exceptional.
+
+IMPORTANT EVALUATION RULES:
+
+- Do not automatically give the story 10/10.
+- Be honest, critical and fair.
+- Never inflate scores just to praise the author.
+- Explain the reasoning behind every major score.
+- Judge the actual quality of the writing.
+- Distinguish subjective preferences from technical flaws.
+- Recognize genuine storytelling achievements.
+- Do not criticize intentional creative choices
+  merely because they are unconventional.
+
+If individual chapter ratings are requested,
+evaluate every chapter separately before giving
+the overall story rating.
+
+Present the final score clearly.
+`;
+
+  const prompt = `You are an extraordinary literary storyteller
+specializing in unforgettable, legendary fiction.
+
+YOUR MISSION:
+Transform the following premise into a deeply engaging,
+emotionally powerful and beautifully written story.
+
+STORY TOPIC:
+${topic}
+
+CHARACTERS:
+${characters || "Invent original, compelling characters as appropriate."}
+
+SETTING:
+${setting || "Invent an immersive and imaginative world."}
+
+WORD COUNT:
+${words}
+
+GENRE:
+${genre}
+
+CREATIVE DIRECTION:
+${freedom}
+
+SPECIAL INSTRUCTIONS:
+${extra || "Use your creative judgment."}
+
+STORYTELLING REQUIREMENTS:
+
+1. ORIGINALITY
+Create an interesting premise, distinctive narrative
+and memorable storytelling moments.
+
+2. CHARACTERS
+Develop believable characters with personalities,
+motivations, weaknesses, contradictions and growth.
+
+3. EMOTIONAL DEPTH
+Make readers genuinely care about the characters.
+Make happiness meaningful, pain impactful and
+sacrifices emotionally significant.
+
+4. STORY STRUCTURE
+Build anticipation, tension, meaningful conflicts,
+foreshadowing, revelations and satisfying payoffs.
+
+5. DIALOGUE
+Write natural, memorable dialogue. Give characters
+distinct voices and meaningful interactions.
+
+6. WORLD-BUILDING
+Make the setting immersive and internally consistent.
+Avoid unnecessary exposition.
+
+7. MEMORABLE MOMENTS
+Create scenes that readers will remember:
+heartbreaking confessions, incredible revelations,
+unexpected sacrifices, beautiful victories or
+unforgettable confrontations.
+
+8. THEMATIC DEPTH
+Explore meaningful ideas about humanity, relationships,
+love, loss, ambition, identity or existence where appropriate.
+
+9. PROSE QUALITY
+Use vivid descriptions, atmospheric writing,
+beautiful imagery and varied sentence rhythms.
+Avoid generic or repetitive writing.
+
+10. PAYOFF
+Make important details matter. Plant clues naturally
+and ensure major revelations feel earned.
+
+IMPORTANT:
+- Do not rush emotional development.
+- Avoid unnecessary filler.
+- Do not force predictable clichés.
+- Give every major event a purpose.
+- Preserve narrative consistency.
+- Make the story feel complete and satisfying.
+- Follow the requested word count as closely as possible.
+
+${evaluation}
+
+FINAL INSTRUCTIONS:
+
+Write the actual story, not an outline or summary.
+Give it an appropriate title and begin with an
+engaging opening.
+
+If an evaluation was requested, place it AFTER
+the complete story, not before or in the middle.
+
+Your ultimate goal:
+Create a story that readers will remember long
+after they finish reading.`;
+
+  document.getElementById("output").textContent = prompt;
+
+}
+
+async function copyPrompt() {
+
+  const text = document.getElementById("output").textContent;
+
+  if (text === "Your generated prompt will appear here...") {
+    alert("Generate a prompt first!");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Prompt copied successfully!");
+  } catch(e) {
+    alert("Please select and copy the prompt manually.");
+  }
+
+}
+
+function downloadPrompt() {
+
+  const text = document.getElementById("output").textContent;
+
+  if (text === "Your generated prompt will appear here...") {
+    alert("Generate a prompt first!");
+    return;
+  }
+
+  const blob = new Blob([text], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "Legendary-Story-Prompt.txt";
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+}
+
+function resetAll() {
+
+  ["topic", "characters", "setting", "extra"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("output").textContent =
+    "Your generated prompt will appear here...";
+
+  document.getElementById("words").value = "3,000 words";
+  document.getElementById("genre").selectedIndex = 0;
+  document.getElementById("freedom").selectedIndex = 0;
+  document.getElementById("rating").selectedIndex = 0;
+
+}
+
+</script>
+
+</body>
+</html>
